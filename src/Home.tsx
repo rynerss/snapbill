@@ -219,7 +219,6 @@ export default function HomePage({ onCreate, onSupport }: { onCreate: () => void
         </div>
         <nav className="home-foot-links" aria-label="Footer">
           <button className="btn btn-sm btn-ghost" onClick={onCreate}>{I.plus} Create invoice</button>
-          <a className="btn btn-sm btn-ghost" href="https://github.com/rynerss/snapbill" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a className="btn btn-sm btn-ghost" href={PAYSTACK_SUPPORT_URL} target="_blank" rel="noopener noreferrer">{I.cash} Paystack</a>
           <a className="btn btn-sm btn-ghost" href={NOWPAYMENTS_SUPPORT_URL} target="_blank" rel="noopener noreferrer">{I.coffee} NOWPayments</a>
         </nav>
