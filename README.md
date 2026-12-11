@@ -16,6 +16,7 @@ npm run preview # serve the production build
 
 ## What it does
 
+- **Landing page** — a public home page at `#/` with an interactive invoice→receipt demo, features, FAQ and coffee-support links. First-time visitors land here; returning users (saved data or a previous visit) skip straight to the editor at `#/app`. Existing `#/s/…` share links are unaffected.
 - **Invoice editor** — client, line items, tax, currency, dates, notes; totals
   calculate live and the draft autosaves to this device.
 - **Live preview** — a clean paper-white document inside the frosted-glass

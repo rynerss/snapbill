@@ -28,6 +28,20 @@ export function migrateLegacyStorage(): void {
 
 export const CURRENCIES = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'AUD', 'CAD', 'CHF', 'CNY', 'NGN', 'AED', 'SGD', 'MYR', 'IDR', 'PHP', 'THB', 'VND', 'KES', 'ZAR', 'GHS'] as const
 
+export const LOGO_SRC = `${import.meta.env?.BASE_URL || '/'}logo.png`
+export const HOME_SEEN_KEY = 'snapbill.homeSeen'
+
+/** True when the user has real data worth skipping the landing page for. */
+export function hasMeaningfulData(invoices: Invoice[], settings: Settings): boolean {
+  if (settings.businessName.trim() || settings.logoDataUrl) return true
+  return invoices.some(
+    (inv) =>
+      inv.clientName.trim() !== '' ||
+      inv.payments.length > 0 ||
+      inv.items.some((it) => it.description.trim() !== '' || it.unitPrice > 0),
+  )
+}
+
 export const METHOD_LABELS: Record<PaymentMethod, string> = {
   cash: 'Cash',
   bank_transfer: 'Bank transfer',
